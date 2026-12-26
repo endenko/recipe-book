@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecipeBook — Sổ công thức</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">🍳</span> <span>RecipeBook</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="browse">🍽️ Thư viện</button>
+    <button class="tab" data-view="cook" id="cookTab">🔥 Cook mode</button>
+  </nav>
+
+  <main class="content">
+    <!-- Browse -->
+    <section class="view active" id="view-browse">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="🔍 Tìm theo tên, nguyên liệu, bước..." aria-label="Tìm công thức">
+        <select id="cuisineFilter" aria-label="Lọc theo ẩm thực"></select>
+        <select id="sortBy" aria-label="Sắp xếp">
+          <option value="default">📌 Ưu tiên yêu thích</option>
+          <option value="time">⏱️ Thời gian</option>
+          <option value="name">🔤 Tên</option>
+          <option value="difficulty">💪 Độ khó</option>
+        </select>
+        <button class="toggle-fav" id="favOnly" aria-pressed="false">❤️ Chỉ yêu thích</button>
+      </div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <!-- Cook mode -->
+    <section class="view" id="view-cook">
+      <div class="card cook-head">
+        <div class="recipe-detail-head">
+          <div class="recipe-detail-emoji" id="cookEmoji">🍳</div>
+          <div>
+            <h1 class="recipe-name" id="cookName">Chọn công thức</h1>
+            <div class="recipe-meta" id="cookMeta"></div>
+          </div>
+        </div>
+        <div class="cook-progress">
+          <div class="cook-label"><span>Tiến độ</span><span id="cookStepLabel"></span></div>
+          <div class="bar-outer"><div class="bar-inner" id="cookBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="cook-grid">
+        <div class="card">
+          <div class="card-head"><h2>🛒 Nguyên liệu</h2><span class="count-pill" id="ingCount"></span></div>
+          <div id="ingredientList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>👨‍🍳 Các bước nấu</h2><span class="count-pill" id="stepCount"></span></div>
+          <ol class="step-list" id="stepList"></ol>
+        </div>
+      </div>
+
+      <div class="cook-actions">
+        <button class="btn-ghost" id="btnCookBack">← Quay lại</button>
+        <button class="btn-success" id="btnStepDone">✅ Bước tiếp theo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">RecipeBook · Sổ công thức cá nhân — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

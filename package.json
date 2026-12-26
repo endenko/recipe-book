@@ -1,0 +1,13 @@
+{
+  "name": "recipe-book",
+  "version": "1.0.0",
+  "description": "RecipeBook — recipe collection with cook-mode step-by-step guidance (0-dep vanilla JS)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "user",
+  "license": "MIT",
+  "keywords": ["recipe", "cooking", "cook-mode", "vanilla"]
+}
